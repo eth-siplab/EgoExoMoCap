@@ -1,0 +1,32 @@
+# EgoExoMoCap — Python dependencies
+# Tested with Python 3.10 (conda env: egoposer), CUDA-enabled PyTorch.
+# Install PyTorch matching your CUDA version first: https://pytorch.org/
+
+# --- core (training / evaluation) ---
+torch
+torchvision
+numpy
+scipy
+pyyaml
+tqdm
+opencv-python
+pandas
+smplx
+
+# human_body_prior (SMPL-H BodyModel used by the data loader / metrics)
+#   pip install git+https://github.com/nghorbani/human_body_prior.git
+# human-body-prior
+
+# --- data preparation only (data_prep/) ---
+h5py
+imageio
+loguru
+pillow
+requests
+transformers            # ViT-Pose / DINO feature extraction
+# projectaria-tools      # reading Aria VRS (ego/exo video, calibration)
+# nymeria                # Nymeria dataset toolkit (data download + providers)
+
+# --- external repos (install from source; not on PyPI) ---
+# dinov3    : DINOv3 backbone used by data_prep/shared/dinov3_encoder.py
+#             https://github.com/facebookresearch/dinov3

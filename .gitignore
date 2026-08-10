@@ -1,1 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Checkpoints / results / logs (do not commit)
+results/
+runs/
+logs/
+*.log
+*.pth
+*.pt
+*.ckpt
+
+# The released checkpoints (~450 MB) are hosted on Google Drive, not committed —
+# download them per model_zoo/README.md. The README itself is tracked (it's not a *.pth).
+
+# Data / body models (licensed / large — download separately)
+/dataset
+data/
+# third_party is never vendored: deps are pip-installed from source (see
+# requirements.txt) and SMPL-H body models downloaded per the README. In this
+# working checkout it's a symlink to a local install (which also contains unrelated
+# leftovers like mast3r) — ignore the whole tree so none of it ships.
+/third_party
+*.vrs
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+
+# Large download manifests (contain expiring signed URLs)
+*_download_urls*.json
+egoexo_*_urls.json
+
+# Editor / OS
+.vscode/
+.idea/
 .DS_Store

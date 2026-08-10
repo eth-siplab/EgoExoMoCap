@@ -1,0 +1,129 @@
+body_model:
+  default_gender: neutral
+  smpl_path: third_party/
+datasets:
+  test:
+    anchor_source: device
+    bbox_source: egonet
+    dataloader_batch_size: 1
+    dataroot:
+    - ./dataset/nymeria_extracted/test
+    dataset_type: nymeria
+    include_exo: true
+    input_source: device
+    name: nymeria_test
+    num_input: 3
+    offset: 0
+    phase: test
+    sample_stride: 1
+    smplh_file: smplh_nymeriaplus.npz
+    test_batch: 1000
+    val_split_json: ./splits/egoexo_nymeria_split.json
+    val_split_role: test
+    window_size: 96
+  train:
+    anchor_source: device
+    dataloader_batch_size: 64
+    dataloader_num_workers: 4
+    dataloader_shuffle: true
+    dataroot:
+    - ./dataset/nymeria_extracted/train
+    dataset_type: nymeria
+    include_exo: true
+    input_source: device
+    name: nymeria_train
+    num_input: 3
+    offset: 0
+    phase: train
+    sample_stride: 1
+    smplh_file: smplh_nymeriaplus.npz
+    val_split_json: ./splits/egoexo_nymeria_split.json
+    val_split_role: train
+    window_size: 96
+dist: false
+egonet_aux_weight: 0.1
+find_unused_parameters: true
+gpu_ids:
+- 0
+init_iter: false
+is_train: true
+merge_bn: true
+merge_bn_startpoint: 400000
+model: egoexomocap
+net:
+  init_bn_type: uniform
+  init_gain: 0.2
+  init_type: kaiming_normal
+  network_arguments:
+    dino_dim: 768
+    egonet_arguments:
+      embed_dim: 512
+      input_dim: 60
+      nhead: 8
+      num_layer: 1
+      shape_estimation: false
+      spatial_normalization: true
+      window_size: 96
+    egonet_out_dim: 66
+    embed_dim: 512
+    exo_ray_dim: 39
+    input_dim_ego: 54
+    keep_pos: true
+    keep_pose_body: false
+    keep_root_orient: false
+    nhead: 8
+    num_keypoints: 13
+    num_layer_spatial: 2
+    num_layer_temporal: 6
+    pe_type: sinusoidal
+    spatial_normalization: true
+    window_size: 96
+  network_name: egoexomocap
+num_gpu: 1
+opt_path: options/train_nymeria_real_tracker_3pt.yaml
+path:
+  log: results/nymeria_real_tracker_3pt
+  models: results/nymeria_real_tracker_3pt/models
+  options: results/nymeria_real_tracker_3pt/options
+  pretrained: null
+  pretrained_net: null
+  pretrained_optimizer: null
+  root: results
+  smpl_pred: results/nymeria_real_tracker_3pt/smpl_pred
+  task: results/nymeria_real_tracker_3pt
+  videos: results/nymeria_real_tracker_3pt/videos
+print_all: true
+save:
+  save_animation: false
+  save_smpl: false
+support_dir: third_party/
+task: nymeria_real_tracker_3pt
+test_keywords: ''
+test_mode: false
+test_small: false
+train:
+  checkpoint_print: 500
+  checkpoint_save: 10000
+  checkpoint_test: 10000
+  global_orientation_weight: 0.02
+  joint_position_weight: 1
+  joint_rotation_weight: 1
+  lossfn_type: l1
+  manual_seed: 2026
+  optimizer_clipgrad: null
+  optimizer_lr: 0.0001
+  optimizer_reuse: false
+  optimizer_type: adam
+  param_strict: false
+  regularizer_clipstep: null
+  regularizer_orthstep: null
+  scheduler_gamma: 0.5
+  scheduler_milestones:
+  - 200000
+  - 400000
+  - 600000
+  - 800000
+  - 1000000
+  - 1200000
+  scheduler_type: MultiStepLR
+  shape_weight: 0.01

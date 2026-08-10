@@ -1,0 +1,8 @@
+{
+  "description": "Scenes where the tracked person stays visible to several observers most of the time.",
+  "scenes": {
+    "tagging": ["aria03"],
+    "fencing": ["aria01", "aria02"],
+    "basketball": null
+  }
+}
