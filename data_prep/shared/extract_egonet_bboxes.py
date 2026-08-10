@@ -88,7 +88,7 @@ def main():
         opt = yaml.safe_load(f)
 
     device = torch.device(args.device)
-    from networks.egonet import AvatarNet as EgoNet
+    from networks.egoexomocap import EgoNet
     egonet = EgoNet(**opt['net']['network_arguments']['egonet_arguments']).to(device).eval()
     # EgoNet weights come from the single checkpoint (its `egonet.*` sub-keys).
     pretrained = opt['pretrained_model']

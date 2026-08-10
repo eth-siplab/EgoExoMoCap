@@ -33,7 +33,7 @@ class ModelEgoExoMoCap(ModelEgoPoserSeq2seq):
         # define_net() applied init_weights to the whole network; restore EgoNet's own
         # default init by re-instantiating that sub-module. Runs before init_train()
         # -> define_optimizer(), so the fresh params are picked up by the optimizer.
-        from networks.egonet import AvatarNet as _EgoNet
+        from networks.egoexomocap import EgoNet as _EgoNet
         ego_args = opt['net']['network_arguments']['egonet_arguments']
         self.get_bare_model(self.net).egonet = _EgoNet(**ego_args).to(self.device)
 

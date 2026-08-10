@@ -42,7 +42,7 @@ def parse_pair(seq_name):
 
 def fuse_window(fnet, sparse, egonet_out, exo_list, dino_list, bbox_list, trust):
     """One window forward with N observer exo-tokens stacked at the spatial step; mirrors
-    networks/fusion.py AvatarNet.forward for N tokens. `trust` (>0) drops an observer
+    networks/egoexomocap.py FusionNet.forward for N tokens. `trust` (>0) drops an observer
     whose per-frame mean gating score is below it, keeping the best one if all fall below."""
     B, T, _ = sparse.shape
     D, K, kdim, N = fnet.embed_dim, fnet.num_keypoints, fnet.ray_kdim, len(exo_list)
