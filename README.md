@@ -2,7 +2,7 @@
 
 # EgoExoMoCap: Distributed Ego-Exo Human Motion Capture
 
-**ECCV 2026 Oral (Spotlight)**
+**ECCV 2026 (Oral)**
 
 [Jiaxi Jiang<sup>1,2*</sup>](https://www.jiaxi-jiang.com/), [Bharat Lal Bhatnagar<sup>1</sup>](https://virtualhumans.mpi-inf.mpg.de/people/Bhatnagar.html), [Nan Yang<sup>1</sup>](https://nan-yang.me/), [Lingni Ma<sup>1</sup>](https://scholar.google.com/citations?user=eUAgpwkAAAAJ), [Sebastian Starke<sup>1</sup>](https://www.sebastianxstarke.com/), [Robin Kips<sup>1</sup>](https://scholar.google.com/citations?user=RwyrWEkAAAAJ&hl=fr), [Nadine Bertsch<sup>1</sup>](https://ps.is.mpg.de/person/nrueegg), [Christian Holz<sup>2</sup>](https://www.christianholz.net), [Federica Bogo<sup>1</sup>](https://fbogo.github.io/)<br/>
 
@@ -21,11 +21,11 @@
 ___________
 
 <p align="center">
-<img src="figs/egoexomocap.png" width="800">
+<img src="figs/egoexomocap.gif" width="800">
 </p>
 
 <p align="center">
-<img src="figs/egoexomocap.gif" width="800">
+<img src="figs/egoexomocap.png" width="800">
 </p>
 
 >Human motion capture from head-mounted devices (HMDs) offers a scalable way to acquire real-world human motion and interaction data, which is crucial for applications in embodied AI and VR/AR. Existing approaches focus on either egocentric body tracking, estimating the motion of the subject wearing the device, or exocentric tracking, capturing the movements of people in the wearer’s surroundings. So far, these two paradigms have largely been explored in isolation. In this paper, we propose a novel distributed framework that jointly leverages ego- and exocentric multi-modal signals for human motion estimation from HMDs. Unlike traditional motion capture systems requiring bulky multi-camera setups or obtrusive mocap suits, our approach, EgoExoMoCap, is as simple as two (or more) people, each wearing a pair of smart glasses. The method leverages head (plus potentially wrist) tracking signals for accurate estimation of global motion in the 3D world and combines context-aware image features based on DINOv3 to achieve robustness in the presence of noise and occlusions. Extensive experiments on two in-the-wild datasets show that our approach can robustly reconstruct motion even in challenging scenarios.
