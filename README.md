@@ -28,7 +28,18 @@ ___________
 <img src="figs/egoexomocap.png" width="800">
 </p>
 
+> [!TIP]
+> **Interested in egocentric full-body motion estimation?**
+>
+> If you are interested in egocentric full-body motion estimation without requiring exocentric observations, check out our earlier work:
+>
+> - **[AvatarPoser](https://github.com/eth-siplab/AvatarPoser) (ECCV 2022)** — The first egocentric full-body motion estimation from only head and hand tracking signals.
+> - **[EgoPoser](https://github.com/eth-siplab/EgoPoser) (ECCV 2024)** — Full-body tracking from egocentric videos with hand tracking and shape estimation.
+> - **[MANIKIN](https://github.com/eth-siplab/MANIKIN) (ECCV 2024)** — Biomechanically accurate full-body tracking via neural inverse kinematics.
+
+
 >Human motion capture from head-mounted devices (HMDs) offers a scalable way to acquire real-world human motion and interaction data, which is crucial for applications in embodied AI and VR/AR. Existing approaches focus on either egocentric body tracking, estimating the motion of the subject wearing the device, or exocentric tracking, capturing the movements of people in the wearer’s surroundings. So far, these two paradigms have largely been explored in isolation. In this paper, we propose a novel distributed framework that jointly leverages ego- and exocentric multi-modal signals for human motion estimation from HMDs. Unlike traditional motion capture systems requiring bulky multi-camera setups or obtrusive mocap suits, our approach, EgoExoMoCap, is as simple as two (or more) people, each wearing a pair of smart glasses. The method leverages head (plus potentially wrist) tracking signals for accurate estimation of global motion in the 3D world and combines context-aware image features based on DINOv3 to achieve robustness in the presence of noise and occlusions. Extensive experiments on two in-the-wild datasets show that our approach can robustly reconstruct motion even in challenging scenarios.
+
 
 ## Method
 
@@ -219,20 +230,57 @@ python main_test.py -opt options/test_egohumans_syn_tracker_3pt.yaml \
 ```
 
 ## Citation
-
+If you find EgoExoMoCap useful in your research, please cite:
 ```bibtex
-@article{jiang2026egoexomocap,
-  title={EgoExoMoCap: Distributed Ego-Exo Human Motion Capture},
-  author={Jiaxi Jiang and Bharat Lal Bhatnagar and Nan Yang and Lingni Ma and Sebastian Starke and Robin Kips and Nadine Bertsch and Christian Holz and Federica Bogo},
-  journal={arXiv preprint arXiv:2607.15868},
-  year={2026}
+@inproceedings{jiang2026egoexomocap,
+  title={EgoExoMoCap: Distributed ego-exo human motion capture},
+  author={Jiang, Jiaxi and Bhatnagar, Bharat Lal and Yang, Nan and Ma, Lingni and Starke, Sebastian and Kips, Robin and Bertsch, Nadine and Holz, Christian and Bogo, Federica},
+  booktitle={European Conference on Computer Vision},
+  pages={95--116},
+  year={2026},
+  organization={Springer}
 }
+```
+
+If you also find our earlier work on egocentric full-body motion estimation useful, please consider citing:
+```bibtex
+@inproceedings{jiang2022avatarposer,
+  title={Avatarposer: Articulated full-body pose tracking from sparse motion sensing},
+  author={Jiang, Jiaxi and Streli, Paul and Qiu, Huajian and Fender, Andreas and Laich, Larissa and Snape, Patrick and Holz, Christian},
+  booktitle={European conference on computer vision},
+  pages={443--460},
+  year={2022},
+  organization={Springer}
+}
+@inproceedings{jiang2024egoposer,
+  title={Egoposer: Robust real-time egocentric pose estimation from sparse and intermittent observations everywhere},
+  author={Jiang, Jiaxi and Streli, Paul and Meier, Manuel and Holz, Christian},
+  booktitle={European Conference on Computer Vision},
+  pages={277--294},
+  year={2024},
+  organization={Springer}
+}
+@inproceedings{jiang2024manikin,
+  title={Manikin: biomechanically accurate neural inverse kinematics for human motion estimation},
+  author={Jiang, Jiaxi and Streli, Paul and Luo, Xuejing and Gebhardt, Christoph and Holz, Christian},
+  booktitle={European conference on computer vision},
+  pages={128--146},
+  year={2024},
+  organization={Springer}
+}
+
 ```
 
 ## Acknowledgements
 
-This code builds on [EgoPoser](https://github.com/eth-siplab/EgoPoser), which is itself
-adapted from [AvatarPoser](https://github.com/eth-siplab/AvatarPoser). We train and
+EgoExoMoCap extends our research on egocentric 
+full-body motion tracking from sparse observations:
+[AvatarPoser](https://github.com/eth-siplab/AvatarPoser) (ECCV 2022),
+[EgoPoser](https://github.com/eth-siplab/EgoPoser) (ECCV 2024), and
+[MANIKIN](https://github.com/eth-siplab/MANIKIN) (ECCV 2024).
+Our implementation builds upon the EgoPoser and AvatarPoser codebases.
+
+We train and
 evaluate on the [Nymeria](https://www.projectaria.com/datasets/nymeria/) and
 [EgoHumans](https://github.com/rawalkhirodkar/egohumans) datasets, and use the
 [SMPL-H](https://mano.is.tue.mpg.de/) body model for the human representation. The
